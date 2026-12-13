@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Module Reborn Musical Airhorn</title>
+<title>Reborn Module</title>
 <style>
 :root{--accent-rgb:176,92,255;--accent-strong-rgb:130,50,210;--accent-line:rgba(176,92,255,.75)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -96,7 +96,7 @@ inset 0 0 calc(var(--h) * .05) rgba(0,0,0,.55),
 .side{position:relative;z-index:0;flex:none;height:var(--h);width:calc(var(--h) * .135);pointer-events:none}
 .side.r{margin-right:calc(var(--h) * -.06);clip-path:polygon(0 9%,56% 0,100% 0,100% 100%,56% 100%,0 91%);background:linear-gradient(90deg,#0b0424,#2a1370 40%,#43239c 56%)}
 .cable{width:calc(5.7cqw + var(--h) * .3166);margin-left:calc(var(--h) * -.0351);margin-right:calc(var(--h) * -.2815)}
-.topname{position:absolute;left:50%;top:calc((100cqh - var(--h)) / 4);transform:translate(-50%,-50%);z-index:4;white-space:nowrap;pointer-events:none;font-style:italic;font-weight:800;font-size:min(7cqh,3.4cqw);line-height:1;letter-spacing:.03em;color:#ffd6f3;text-shadow:0 0 .25em #ff3fb8,0 0 .6em #ff1f9e,0 .08em .1em #000}
+.topname{position:absolute;left:50%;top:calc((100cqh - var(--h)) / 4);transform:translate(-50%,-50%);z-index:4;display:block;width:auto;height:auto;max-width:70cqw;max-height:calc((100cqh - var(--h)) / 2 * .92);pointer-events:none;color:#ffd6f3;font-weight:800;font-size:3cqw;white-space:nowrap}
 .pwrap{position:relative;flex:none}
 .klabel{left:calc(var(--h) * .016 + (var(--h) * 1.412574 - var(--h) * .032) * var(--x));position:absolute;top:calc(100% + var(--h) * .035);transform:translateX(-50%);z-index:4;white-space:nowrap;pointer-events:none;font-style:italic;font-weight:800;font-size:calc(var(--h) * .033);line-height:1;letter-spacing:.02em;padding:.55em .5em;border-radius:2em;color:#ffd6f3;text-shadow:0 0 .35em #ff3fb8,0 0 .8em #ff1f9e;background:linear-gradient(180deg,#2a1a6e,#0b0830);border:.14em solid #b05cff;box-shadow:0 0 .7em rgba(176,92,255,.85),inset 0 0 .6em rgba(255,63,184,.45),0 .25em 0 #3b1a7a,0 .5em .7em rgba(0,0,0,.6)}
 .klabel.tempo{display:flex;justify-content:space-between;align-items:center;width:calc(var(--h) * .2098 + 2.28em)}
@@ -106,7 +106,7 @@ inset 0 0 calc(var(--h) * .05) rgba(0,0,0,.55),
 </head>
 <body>
 <div class="stage">
-<div class="topname">WHZ X DLZ X RYZ X BRILZ X JAVZZ.MID</div>
+<img class="topname" src="https://raw.githubusercontent.com/RyzTech-Group/ryz-image/main/reborn_logo_utama.png" alt="WHZ X DLZ X RYZ X BRILZ X JAVZZ.MID" draggable="false">
 <div class="tester" id="tester"><i class="t-dot a"></i><i class="t-dot b"></i><i class="t-dot c"></i><i class="t-dot d"></i>
 <div class="t-btn"></div>
 <div class="t-title">#Reborn_Module</div>
@@ -447,7 +447,7 @@ inp.value="";
 
 var bgc=document.createElement("canvas"),sx=1,sy=1;
 
-function clean(s){s=String(s);if(s.normalize){s=s.normalize("NFD").replace(/[̀-ͯ]/g,"");}return s.toUpperCase();}
+function clean(s){s=String(s);if(s.normalize){s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}return s.toUpperCase();}
 
 function gtext(c,t,x,y,font,col,core,bl,al){
 c.font=font;c.textAlign=al||"left";c.textBaseline="alphabetic";y+=(c.measureText("H").actualBoundingBoxAscent||0)/2;
@@ -621,7 +621,7 @@ if(mqKey!==tt){mqKey=tt;mqT=now;}
 var wc=tt.split(/\s+/).filter(Boolean).length;
 g.save();
 g.beginPath();g.rect(x0-12,70,aw+26,58);g.clip();
-if(wc>3)
+if(wc>3){
 var spd=.15,out=tw+12,inn=aw+14,t=(now-mqT)%(3000+(out+inn)/spd),d=Math.max(0,t-3000)*spd;
 gtext(g,tt,d<out?x0-d:x0+inn-(d-out),99,ft,"#4b5bff","#ffffff",12);
 }else if(wc>1||tw>aw){
@@ -841,6 +841,7 @@ apply();
 var imgs=document.getElementsByTagName("img");
 Array.prototype.forEach.call(imgs,function(i){i.setAttribute("draggable","false");i.oncontextmenu=function(){return false;};});
 })();
+if(/[?&]bg=awal/.test(location.search)){document.querySelector(".stage").style.backgroundImage='url("https://raw.githubusercontent.com/RyzTech-Group/ryz-image/main/reborn_bg_awal.png")';}
 </script>
 </body>
 </html>
